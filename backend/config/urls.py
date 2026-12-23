@@ -22,6 +22,6 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/books/", views.book_list),
     path("api/books/available/", views.available_book_list),
-    path("api/borrow/", views.borrow_book, name="borrow_book"),
+    path("api/loans/", views.loan_book, name="loan_book"),
 ]
 

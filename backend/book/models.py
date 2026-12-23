@@ -16,12 +16,12 @@ class Member(models.Model):
     def __str__(self):
         return self.name
 
-class Borrow(models.Model):
+class Loan(models.Model):
     book = models.ForeignKey(Book, on_delete=models.CASCADE)
     member = models.ForeignKey(Member, on_delete=models.CASCADE)
-    borrow_date = models.DateField(auto_now_add=True)
+    borrowed_at = models.DateField(auto_now_add=True)
     return_date = models.DateField(null=True, blank=True)
 
     def __str__(self):
-        return f"{self.member.name} borrowed {self.book.title}"
+        return f"{self.member.name} loaned {self.book.title}"
                 

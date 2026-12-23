@@ -4,7 +4,7 @@ import json
 from django.db import transaction
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from .models import Book, Borrow, Member
+from .models import Book, Loan, Member
 # Create your views here.
 
 def book_list(request):
@@ -17,7 +17,7 @@ def available_book_list(request):
 
 
 @csrf_exempt
-def borrow_book(request):
+def loan_book(request):
     if request.method != "POST":
         response = JsonResponse({"error": "Method not allowed"}, status=405)
         response["Allow"] = "POST"
