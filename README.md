@@ -1,6 +1,7 @@
 ## Ouidah Reads
 
 A React and Django application for browsing books and creating loans.
+Video Link: https://drive.google.com/file/d/1FNchCRXvfCEar_ygdofzGOoaHqGU0ELk/view?usp=drive_link
 
 ## Prerequisites
 
