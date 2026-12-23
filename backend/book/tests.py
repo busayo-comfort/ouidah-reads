@@ -3,14 +3,14 @@ import json
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import Book, Borrow, Member
+from .models import Book, Loan, Member
 
 
 class BorrowBookViewTests(TestCase):
     def setUp(self):
         self.member = Member.objects.create(name="Test Member", email="test@example.com")
         self.book = Book.objects.create(title="Test Book", author="Test Author")
-        self.url = reverse("borrow_book")
+        self.url = reverse("loan_book")
 
     def post_borrow(self, member_id=None, book_id=None):
         return self.client.post(
@@ -45,7 +45,7 @@ class BorrowBookViewTests(TestCase):
 
         self.assertEqual(response.status_code, 400)
         self.assertEqual(response.json()["error"], "This book is already on loan")
-        self.assertEqual(Borrow.objects.count(), 0)
+        self.assertEqual(Loan.objects.count(), 0)
 
     def test_available_book_is_borrowed(self):
         response = self.post_borrow()
@@ -54,4 +54,4 @@ class BorrowBookViewTests(TestCase):
         self.assertEqual(response.json()["message"], "Borrowed")
         self.book.refresh_from_db()
         self.assertFalse(self.book.available)
-        self.assertTrue(Borrow.objects.filter(book=self.book, member=self.member).exists())
+        self.assertTrue(Loan.objects.filter(book=self.book, member=self.member).exists())

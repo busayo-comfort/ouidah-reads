@@ -45,7 +45,7 @@ def loan_book(request):
         return JsonResponse({"error": "This book is already on loan"}, status=400)
 
     with transaction.atomic():
-        Borrow.objects.create(book=book, member=member)
+        Loan.objects.create(book=book, member=member)
         book.available = False
         book.save(update_fields=["available"])
 
